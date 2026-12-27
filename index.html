@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ORBIT — Smart gear for everyday people</title>
+<meta name="claude:search" content="ORBIT is a responsive online store for smart phone gear: display phone cases in five colours, a UV bed-cleaning robot, a 180-degree rotating cable and a magnetic camera grip kit. Browse carousels, open a quick view, add to a cart and scroll through a pinned robot feature story. Dark hero with a huge word behind floating products, then a clean white shop grid. Similar to a premium fashion or consumer-tech ecommerce homepage.">
+<meta name="description" content="Smart display phone cases, a UV bed-cleaning robot, 180° rotating cables and magnetic camera grips. Designed to make small things feel clever.">
+<meta name="theme-color" content="#0a0a0c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 40 40%27%3E%3Crect width=%2740%27 height=%2740%27 rx=%278%27 fill=%27%230a0a0c%27/%3E%3Cellipse cx=%2720%27 cy=%2720%27 rx=%2714%27 ry=%276%27 transform=%27rotate(-28 20 20)%27 fill=%27none%27 stroke=%27%23fff%27 stroke-width=%272.4%27/%3E%3Ccircle cx=%2720%27 cy=%2720%27 r=%275%27 fill=%27%23fff%27/%3E%3Ccircle cx=%2732%27 cy=%2713%27 r=%272.8%27 fill=%27%23c9a96a%27/%3E%3C/svg%3E">
+<link rel="preload" href="assets/fonts/bebas.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.className+=" js"</script>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<!-- SVG sprite ------------------------------------------------------------>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-chev-d" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-chev-l" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-chev-r" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="8.5" cy="12" r="1" fill="currentColor"/><circle cx="12" cy="12" r="1" fill="currentColor"/><circle cx="15.5" cy="12" r="1" fill="currentColor"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M4.5 20c.8-4 3.8-6 7.5-6s6.7 2 7.5 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+    <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5.5 8h13l-1 12h-11l-1-12Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-swap" viewBox="0 0 24 24"><path d="M5 9h14m-4-4 4 4-4 4M19 15H5m4-4-4 4 4 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-truck" viewBox="0 0 24 24"><path d="M3 6.5h10v9H3zM13 9.5h4l3 3v3h-7z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="7.5" cy="17" r="1.7" fill="#fff" stroke="currentColor" stroke-width="1.7"/><circle cx="16.5" cy="17" r="1.7" fill="#fff" stroke="currentColor" stroke-width="1.7"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="9.5" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="15.3" r="1.2" fill="currentColor"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3.5 5 6v5.5c0 4.3 2.8 7.4 7 9 4.2-1.6 7-4.7 7-9V6l-7-2.5Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m9 12 2.2 2.2L15.5 10" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-orbit" viewBox="0 0 40 40"><ellipse cx="20" cy="20" rx="16" ry="7" transform="rotate(-28 20 20)" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="20" cy="20" r="6" fill="currentColor"/><circle cx="33.4" cy="12.5" r="2.8" fill="var(--accent)"/></symbol>
+  </defs>
+</svg>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- NAV ------------------------------------------------------------------->
+<header class="nav" id="nav">
+  <div class="nav__bar">
+    <div class="nav__side nav__side--l">
+      <button class="nav__burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+      <button class="nav__link nav__shop" id="shopBtn" aria-expanded="false" aria-controls="mega">SHOP <svg class="ic ic--xs"><use href="#i-chev-d"/></svg></button>
+      <button class="nav__link nav__search" id="searchBtn" aria-label="Search"><svg class="ic ic--s nav__sic"><use href="#i-search"/></svg><span class="nav__stxt">SEARCH</span></button>
+    </div>
+    <a class="nav__logo" href="#top" aria-label="ORBIT home">
+      <svg class="nav__mark"><use href="#i-orbit"/></svg>
+      <span class="nav__word">ORBIT</span>
+    </a>
+    <div class="nav__side nav__side--r">
+      <a class="nav__link nav__club" href="#care">SUPPORT</a>
+      <button class="nav__icon nav__chat" id="navChat" aria-label="Chat"><svg class="ic"><use href="#i-chat"/></svg></button>
+      <a class="nav__icon nav__user" href="#" aria-label="Account"><svg class="ic"><use href="#i-user"/></svg></a>
+      <button class="nav__icon nav__bag" id="bagBtn" aria-label="Open cart"><svg class="ic"><use href="#i-bag"/></svg><span class="nav__count" id="bagCount" hidden>0</span></button>
+    </div>
+  </div>
+  <div class="mega" id="mega" hidden>
+    <div class="mega__in">
+      <div class="mega__col">
+        <p class="mega__h">Collections</p>
+        <a href="#new-in">New In</a><a href="#best-sellers">Best Sellers</a><a href="#cases">Halo Display Cases</a><a href="#robot">Mite Buster Pro</a>
+      </div>
+      <div class="mega__col">
+        <p class="mega__h">By need</p>
+        <a href="#cases">Phone protection</a><a href="#robot">Home care</a><a href="#new-in">Charging &amp; cables</a><a href="#new-in">Creator gear</a>
+      </div>
+      <div class="mega__feat">
+        <img src="assets/case-orange.webp" alt="" loading="lazy">
+        <div><p class="mega__h">Just landed</p><p class="mega__t">Halo Display Case in Orange</p><a class="link-arrow" href="#cases">Shop the colours →</a></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- HERO ------------------------------------------------------------------>
+<section class="hero" id="top">
+  <div class="hero__bg" aria-hidden="true"></div>
+  <h1 class="sr">ORBIT — smart display phone cases, UV bed cleaner, rotating cables and camera grips</h1>
+  <p class="hero__tag">Smart gear for everyday people.</p>
+
+  <div class="hero__word" aria-hidden="true"><span>O</span><span>R</span><span>B</span><span>I</span><span>T</span></div>
+
+  <div class="hero__stage" aria-hidden="true">
+    <div class="hp hp--plum"   data-depth="0.35"><img src="assets/case-plum.webp"   alt="" width="340" height="676"></div>
+    <div class="hp hp--pink"   data-depth="0.6"><img src="assets/case-pink.webp"   alt="" width="338" height="674"></div>
+    <div class="hp hp--blue"   data-depth="0.6"><img src="assets/case-blue.webp"   alt="" width="336" height="648"></div>
+    <div class="hp hp--black"  data-depth="0.35"><img src="assets/case-black.webp"  alt="" width="336" height="648"></div>
+    <div class="hp hp--orange" data-depth="1"><img src="assets/case-orange.webp" alt="" width="338" height="674"></div>
+  </div>
+
+  <div class="hero__cta">
+    <p class="hero__lead">Display cases, a UV bed robot, 180° cables and magnetic camera gear — small things made clever.</p>
+    <div class="hero__btns">
+      <a class="btn btn--light" href="#new-in">Shop new in</a>
+      <a class="btn btn--ghost" href="#robot"><span class="hide-m">See the</span>Mite Buster</a>
+    </div>
+  </div>
+  </section>
+
+<!-- MARQUEE --------------------------------------------------------------->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee__row">
+    <span>Always-on display cases</span><i></i><span>253.7 nm UV-C sanitising</span><i></i><span>180° rotating connectors</span><i></i><span>Magnetic camera grip</span><i></i><span>24-hour dispatch</span><i></i>
+    <span>Always-on display cases</span><i></i><span>253.7 nm UV-C sanitising</span><i></i><span>180° rotating connectors</span><i></i><span>Magnetic camera grip</span><i></i><span>24-hour dispatch</span><i></i>
+  </div>
+</div>
+
+<!-- SHELF: NEW IN --------------------------------------------------------->
+<section class="shelf" id="new-in" data-shelf="new-in">
+  <div class="wrap">
+    <h2 class="shelf__h">New In</h2>
+    <div class="car"><div class="car__track" tabindex="0" aria-label="New In products"></div></div>
+    <div class="car__ui"><button class="car__btn" data-dir="-1" aria-label="Previous"><svg class="ic ic--s"><use href="#i-chev-l"/></svg></button><span class="car__count">1 / 1</span><button class="car__btn" data-dir="1" aria-label="Next"><svg class="ic ic--s"><use href="#i-chev-r"/></svg></button><div class="car__bar"><i></i></div></div>
+  </div>
+</section>
+
+<!-- STORY ----------------------------------------------------------------->
+<section class="story" id="story">
+  <p class="eyebrow reveal">The Orbit story</p>
+  <h2 class="story__h reveal">Beyond gadgets.</h2>
+  <div class="tri">
+    <figure class="tri__s tri__l" data-speed="-0.06" style="--t1:#2a2723;--t2:#0d0c0b"><img src="assets/cable.webp" alt="180° rotating braided cable" loading="lazy"></figure>
+    <figure class="tri__c" style="--t1:#f4ede2;--t2:#dcd2c1"><img src="assets/robot.webp" alt="Orbit Mite Buster Pro" loading="lazy"></figure>
+    <figure class="tri__s tri__r" data-speed="-0.06" style="--t1:#f1e6d4;--t2:#d6c19a"><img src="assets/case-orange.webp" alt="Halo Display Case in orange" loading="lazy"></figure>
+  </div>
+  <p class="story__p reveal">We make the small things you touch fifty times a day feel a little more clever — a case that tells the time without waking the phone, a cable that bends where you do, a bed cleaner that does the boring work while you sleep.</p>
+  <a class="link-arrow reveal" href="#cases">Explore the range →</a>
+</section>
+
+<!-- ROBOT SPOTLIGHT (scroll-pinned) -------------------------------------->
+<section class="spot" id="robot" data-step="0">
+  <div class="spot__pin">
+    <div class="spot__bg" aria-hidden="true"></div>
+    <div class="spot__grid wrap">
+      <div class="spot__copy">
+        <p class="eyebrow eyebrow--dark">Orbit Mite Buster Pro</p>
+        <h2 class="spot__h">The bed cleaner <br>that thinks.</h2>
+        <ol class="spot__steps" id="spotSteps">
+          <li class="is-on"><b>01</b><div><h3>3+2 smart sensors</h3><p>720° all-round recognition reads fabric, edges and obstacles.</p></div></li>
+          <li><b>02</b><div><h3>Edge guard</h3><p>Smart probes keep it on the mattress — it never tumbles off the bed.</p></div></li>
+          <li><b>03</b><div><h3>253.7 nm UV-C</h3><p>A sanitising lamp works while the brush lifts dust and mites.</p></div></li>
+          <li><b>04</b><div><h3>Handheld mode</h3><p>Pick it up and scan sofas, curtains and car seats like a palm-sized tool.</p></div></li>
+          <li><b>05</b><div><h3>Four beds per charge</h3><p>A full battery covers up to four beds before it needs a dock.</p></div></li>
+          <li><b>06</b><div><h3>Washable dust cup</h3><p>Lift out the cup and filter and rinse them under the tap.</p></div></li>
+        </ol>
+        <div class="spot__dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <a class="btn btn--accent spot__cta" href="#" data-open="orbit-mite-buster">Shop the Mite Buster · <span data-price="orbit-mite-buster"></span></a>
+      </div>
+      <div class="spot__stage" aria-hidden="true">
+        <div class="spot__ring spot__ring--a"></div><div class="spot__ring spot__ring--b"></div>
+        <div class="spot__uv"></div>
+        <div class="spot__edge"><span></span></div>
+        <img class="spot__robot" src="assets/robot.webp" alt="" loading="lazy">
+        <div class="spot__stat"><b id="statBig">720°</b><span id="statSmall">all-round recognition</span></div>
+        <div class="spot__beds"><i></i><i></i><i></i><i></i></div>
+        <div class="spot__drops"><i></i><i></i><i></i></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SHELF: BEST SELLERS --------------------------------------------------->
+<section class="shelf" id="best-sellers" data-shelf="best-sellers">
+  <div class="wrap">
+    <h2 class="shelf__h">Best Sellers</h2>
+    <div class="car"><div class="car__track" tabindex="0" aria-label="Best Sellers"></div></div>
+    <div class="car__ui"><button class="car__btn" data-dir="-1" aria-label="Previous"><svg class="ic ic--s"><use href="#i-chev-l"/></svg></button><span class="car__count">1 / 1</span><button class="car__btn" data-dir="1" aria-label="Next"><svg class="ic ic--s"><use href="#i-chev-r"/></svg></button><div class="car__bar"><i></i></div></div>
+  </div>
+</section>
+
+<!-- SHELF: CASES ---------------------------------------------------------->
+<section class="shelf shelf--tight" id="cases" data-shelf="cases">
+  <div class="wrap">
+    <h2 class="shelf__h">The Halo Display Case Collection</h2>
+    <div class="car"><div class="car__track" tabindex="0" aria-label="Halo Display Cases"></div></div>
+    <div class="car__ui"><button class="car__btn" data-dir="-1" aria-label="Previous"><svg class="ic ic--s"><use href="#i-chev-l"/></svg></button><span class="car__count">1 / 1</span><button class="car__btn" data-dir="1" aria-label="Next"><svg class="ic ic--s"><use href="#i-chev-r"/></svg></button><div class="car__bar"><i></i></div></div>
+  </div>
+</section>
+
+<!-- FIT ------------------------------------------------------------------->
+<section class="fit" id="fit">
+  <div class="wrap fit__grid">
+    <div class="fit__copy">
+      <p class="eyebrow">Made to fit</p>
+      <h2 class="fit__h">Suit for the <br>phones you carry.</h2>
+      <p>Precision cut-outs for the latest Pro and Pro Max models, with a raised camera bezel and a magnetic ring that lines up with MagSafe chargers and mounts.</p>
+      <ul class="chips"><li>iPhone 16 Pro</li><li>iPhone 16 Pro Max</li><li>iPhone 17 Pro</li><li>iPhone 17 Pro Max</li></ul>
+    </div>
+    <div class="fit__imgs">
+      <figure class="fit__a"><img src="assets/fit-16pro.webp" alt="Cases on iPhone 16 Pro" loading="lazy"><figcaption>iPhone 16 Pro / Pro Max</figcaption></figure>
+      <figure class="fit__b"><img src="assets/fit-17pro.webp" alt="Cases on iPhone 17 Pro" loading="lazy"><figcaption>iPhone 17 Pro / Pro Max</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- CONCIERGE & CARE ------------------------------------------------------>
+<section class="care" id="care">
+  <div class="wrap">
+    <h2 class="care__h">Concierge &amp; Care</h2>
+    <div class="care__grid">
+      <div class="care__c"><span class="care__ic"><svg class="ic"><use href="#i-swap"/></svg></span><h3>7-day exchange</h3><p>Easy exchange with pickup</p></div>
+      <div class="care__c"><span class="care__ic"><svg class="ic"><use href="#i-truck"/></svg></span><h3>24-hr dispatch</h3><p>Orders ship within 24 hours</p></div>
+      <div class="care__c"><span class="care__ic"><svg class="ic"><use href="#i-lock"/></svg></span><h3>Secure payments</h3><p>Protected checkout every time</p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- FOOTER ---------------------------------------------------------------->
+<footer class="foot">
+  <div class="foot__in">
+    <div class="foot__news">
+      <h3>Sign up for the newsletter</h3>
+      <p>Sign up to discover new drops,<br>curated edits, events, and more</p>
+      <form class="foot__form" id="newsForm" novalidate>
+        <input type="email" id="newsEmail" placeholder="Enter email address" aria-label="Email address" autocomplete="email" required>
+        <button type="submit">SIGN UP</button>
+      </form>
+      <p class="foot__msg" id="newsMsg" role="status"></p>
+    </div>
+    <hr>
+    <div class="foot__cols">
+      <div><h4>Customer care</h4><a href="#">Terms and Conditions</a><a href="#">Privacy Policy</a><a href="#">Shipping Policy</a><a href="#">Return and Return Order Policy</a></div>
+      <div><h4>Our brand</h4><a href="#story">About Us</a><a href="#">Membership</a><a href="#care">Contact Us</a></div>
+      <div><h4>Connect with us</h4><a href="#" data-social="instagram" target="_blank" rel="noopener">Instagram</a><a href="#" data-social="linkedin" target="_blank" rel="noopener">Linkedin</a></div>
+      <div><h4>Shipping world wide</h4><p>For any queries <a class="u" href="#care">Contact Us</a></p></div>
+    </div>
+    <hr>
+    <div class="foot__bar">
+      <span>© ORBIT 2026</span>
+      <span class="foot__credit">Crafted by <a href="https://www.instagram.com/buildwithakashhans/" target="_blank" rel="noopener">Vainqueur Agency</a></span>
+      <span class="foot__legal"><a href="#">Terms of Service</a><a href="#">Privacy Policy</a></span>
+    </div>
+  </div>
+</footer>
+
+<!-- FLOATING WIDGETS ------------------------------------------------------>
+<div class="cur" id="cur">
+  <button class="cur__btn" id="curBtn" aria-haspopup="listbox" aria-expanded="false"><span class="cur__dot"></span><span id="curCode">USD</span><svg class="ic ic--xs"><use href="#i-chev-d"/></svg></button>
+  <ul class="cur__menu" id="curMenu" role="listbox" hidden></ul>
+</div>
+<div class="chat" id="chat">
+  <div class="chat__panel" id="chatPanel" hidden>
+    <p class="chat__h">Need a hand?</p>
+    <p class="chat__p">Ask about fit, shipping or the Mite Buster. We usually reply within the hour.</p>
+    <a class="btn btn--accent btn--sm" id="chatWa" href="#">Chat on WhatsApp</a>
+    <a class="chat__mail" id="chatMail" href="#">or email us</a>
+  </div>
+  <button class="chat__btn" id="chatBtn" aria-expanded="false"><svg class="ic ic--s"><use href="#i-chat"/></svg><span>Chat</span></button>
+</div>
+
+<!-- SEARCH OVERLAY -------------------------------------------------------->
+<div class="search" id="search" hidden>
+  <div class="search__in">
+    <div class="search__row"><svg class="ic"><use href="#i-search"/></svg><input id="searchInput" type="search" placeholder="Search cases, cables, robot…" aria-label="Search products" autocomplete="off"><button class="x" id="searchClose" aria-label="Close search"><svg class="ic"><use href="#i-close"/></svg></button></div>
+    <div class="search__res" id="searchRes"></div>
+  </div>
+</div>
+
+<!-- QUICK VIEW ------------------------------------------------------------>
+<div class="qv" id="qv" hidden aria-hidden="true">
+  <div class="qv__scrim" data-close></div>
+  <div class="qv__box" role="dialog" aria-modal="true" aria-labelledby="qvTitle">
+    <button class="x qv__x" data-close aria-label="Close"><svg class="ic"><use href="#i-close"/></svg></button>
+    <div class="qv__media" id="qvMedia"></div>
+    <div class="qv__info">
+      <p class="qv__kicker" id="qvKicker"></p>
+      <h3 class="qv__title" id="qvTitle"></h3>
+      <p class="qv__price" id="qvPrice"></p>
+      <p class="qv__desc" id="qvDesc"></p>
+      <div class="qv__opts" id="qvOpts"></div>
+      <ul class="qv__feat" id="qvFeat"></ul>
+      <div class="qv__buy">
+        <div class="qty"><button data-q="-1" aria-label="Decrease">−</button><span id="qvQty">1</span><button data-q="1" aria-label="Increase">+</button></div>
+        <button class="btn btn--dark qv__add" id="qvAdd">Add to cart</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CART DRAWER ----------------------------------------------------------->
+<div class="cart" id="cart" hidden aria-hidden="true">
+  <div class="cart__scrim" data-close></div>
+  <aside class="cart__panel" role="dialog" aria-modal="true" aria-label="Cart">
+    <div class="cart__head"><h3>Your cart <span id="cartN"></span></h3><button class="x" data-close aria-label="Close cart"><svg class="ic"><use href="#i-close"/></svg></button></div>
+    <div class="cart__ship"><p id="shipMsg"></p><div class="cart__bar"><i id="shipBar"></i></div></div>
+    <div class="cart__body" id="cartBody"></div>
+    <div class="cart__foot">
+      <div class="cart__sub"><span>Subtotal</span><b id="cartSub"></b></div>
+      <p class="cart__note">Shipping and taxes calculated at checkout.</p>
+      <a class="btn btn--dark cart__go" id="checkoutBtn" href="#">Checkout</a>
+    </div>
+  </aside>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/config.js"></script>
+<script src="js/products.js"></script>
+<script src="js/shopify.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
