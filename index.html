@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ORBIT — Smart gear for everyday people</title>
-<meta name="claude:search" content="ORBIT is a responsive online store for smart phone gear: display phone cases in five colours, a UV bed-cleaning robot, a 180-degree rotating cable and a magnetic camera grip kit. Browse carousels, open a quick view, add to a cart and scroll through a pinned robot feature story. Dark hero with a huge word behind floating products, then a clean white shop grid. Similar to a premium fashion or consumer-tech ecommerce homepage.">
-<meta name="description" content="Smart display phone cases, a UV bed-cleaning robot, 180° rotating cables and magnetic camera grips. Designed to make small things feel clever.">
+<meta name="claude:search" content="ORBIT is a responsive online store for smart desk, home and phone gear: a nixie-style weather clock, magnetic docks in black and silver, a hooded charging pad and a bed-cleaning robot. Products slide in from the left and right as you scroll. Browse the collection, look at close-ups, open a quick view and fill a cart. Dark, champagne and ivory luxury look, similar to a high-end consumer tech storefront.">
+<meta name="description" content="A nixie weather clock, magnetic docks in black and silver, a hooded charging pad and a bed-cleaning robot.">
 <meta name="theme-color" content="#0a0a0c">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 40 40%27%3E%3Crect width=%2740%27 height=%2740%27 rx=%278%27 fill=%27%230a0a0c%27/%3E%3Cellipse cx=%2720%27 cy=%2720%27 rx=%2714%27 ry=%276%27 transform=%27rotate(-28 20 20)%27 fill=%27none%27 stroke=%27%23fff%27 stroke-width=%272.4%27/%3E%3Ccircle cx=%2720%27 cy=%2720%27 r=%275%27 fill=%27%23fff%27/%3E%3Ccircle cx=%2732%27 cy=%2713%27 r=%272.8%27 fill=%27%23c9a96a%27/%3E%3C/svg%3E">
-<link rel="preload" href="assets/fonts/bebas.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/jost.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/hanken.woff2" as="font" type="font/woff2" crossorigin>
 <script>document.documentElement.className+=" js"</script>
 <link rel="stylesheet" href="css/styles.css">
 </head>
@@ -59,16 +59,16 @@
   <div class="mega" id="mega" hidden>
     <div class="mega__in">
       <div class="mega__col">
-        <p class="mega__h">Collections</p>
-        <a href="#new-in">New In</a><a href="#best-sellers">Best Sellers</a><a href="#cases">Halo Display Cases</a><a href="#robot">Mite Buster Pro</a>
+        <p class="mega__h">Products</p>
+        <a href="#clock">Nixie Weather Clock</a><a href="#dock">Magnetic Dock</a><a href="#charger">Hooded Charging Pad</a><a href="#robot">Mite Buster Pro</a>
       </div>
       <div class="mega__col">
         <p class="mega__h">By need</p>
-        <a href="#cases">Phone protection</a><a href="#robot">Home care</a><a href="#new-in">Charging &amp; cables</a><a href="#new-in">Creator gear</a>
+        <a href="#dock">Charging</a><a href="#clock">Desk and home</a><a href="#robot">Home care</a><a href="#details">Close-ups</a>
       </div>
       <div class="mega__feat">
-        <img src="assets/case-orange.webp" alt="" loading="lazy">
-        <div><p class="mega__h">Just landed</p><p class="mega__t">Halo Display Case in Orange</p><a class="link-arrow" href="#cases">Shop the colours →</a></div>
+        <img src="assets/dock-silver.webp" alt="" loading="lazy">
+        <div><p class="mega__h">Just landed</p><p class="mega__t">Magnetic Dock in Silver</p><a class="link-arrow" href="#dock">See both finishes →</a></div>
       </div>
     </div>
   </div>
@@ -79,56 +79,75 @@
 <!-- HERO ------------------------------------------------------------------>
 <section class="hero" id="top">
   <div class="hero__bg" aria-hidden="true"></div>
-  <h1 class="sr">ORBIT — smart display phone cases, UV bed cleaner, rotating cables and camera grips</h1>
-  <p class="hero__tag">Smart gear for everyday people.</p>
-
+  <h1 class="sr">ORBIT: nixie weather clock, magnetic docks, charging pad and bed-cleaning robot</h1>
+  <div class="hero__top">
+    <p class="hero__tag">Smart gear for everyday people.</p>
+    <p class="hero__lead">Clocks, docks and quiet machines, made to be left out on the table.</p>
+  </div>
   <div class="hero__word" aria-hidden="true"><span>O</span><span>R</span><span>B</span><span>I</span><span>T</span></div>
-
   <div class="hero__stage" aria-hidden="true">
-    <div class="hp hp--plum"   data-depth="0.35"><img src="assets/case-plum.webp"   alt="" width="340" height="676"></div>
-    <div class="hp hp--pink"   data-depth="0.6"><img src="assets/case-pink.webp"   alt="" width="338" height="674"></div>
-    <div class="hp hp--blue"   data-depth="0.6"><img src="assets/case-blue.webp"   alt="" width="336" height="648"></div>
-    <div class="hp hp--black"  data-depth="0.35"><img src="assets/case-black.webp"  alt="" width="336" height="648"></div>
-    <div class="hp hp--orange" data-depth="1"><img src="assets/case-orange.webp" alt="" width="338" height="674"></div>
+    <div class="ho ho--l"><div class="pic pic--dock-silver"><img src="assets/dock-silver.webp" srcset="assets/dock-silver-sm.webp 640w, assets/dock-silver.webp 1183w" sizes="(max-width:760px) 57vw, 26vw" alt="" width="1183" height="1147" decoding="async"></div></div>
+    <div class="ho ho--r"><div class="pic pic--robot"><img src="assets/robot.webp" srcset="assets/robot-sm.webp 640w, assets/robot.webp 1104w" sizes="(max-width:760px) 55vw, 28vw" alt="" width="1104" height="1035" decoding="async"></div></div>
+    <div class="ho ho--c"><div class="pic pic--clock"><img src="assets/clock.webp" srcset="assets/clock-sm.webp 1000w, assets/clock.webp 1878w" sizes="(max-width:760px) 106vw, 68vw" alt="" width="1878" height="676" decoding="async" fetchpriority="high"></div></div>
   </div>
-
-  <div class="hero__cta">
-    <p class="hero__lead">Display cases, a UV bed robot, 180° cables and magnetic camera gear — small things made clever.</p>
-    <div class="hero__btns">
-      <a class="btn btn--light" href="#new-in">Shop new in</a>
-      <a class="btn btn--ghost" href="#robot"><span class="hide-m">See the</span>Mite Buster</a>
-    </div>
+  <div class="hero__btns">
+    <a class="btn btn--light" href="#collection">Shop the collection</a>
+    <a class="btn btn--ghost" href="#clock">See the clock</a>
   </div>
-  </section>
+</section>
 
 <!-- MARQUEE --------------------------------------------------------------->
 <div class="marquee" aria-hidden="true">
   <div class="marquee__row">
-    <span>Always-on display cases</span><i></i><span>253.7 nm UV-C sanitising</span><i></i><span>180° rotating connectors</span><i></i><span>Magnetic camera grip</span><i></i><span>24-hour dispatch</span><i></i>
-    <span>Always-on display cases</span><i></i><span>253.7 nm UV-C sanitising</span><i></i><span>180° rotating connectors</span><i></i><span>Magnetic camera grip</span><i></i><span>24-hour dispatch</span><i></i>
+    <span>Nixie weather clock</span><i></i><span>Magnetic dock in black and silver</span><i></i><span>Hooded charging pad</span><i></i><span>Mite Buster Pro</span><i></i><span>24-hour dispatch</span><i></i><span>Nixie weather clock</span><i></i><span>Magnetic dock in black and silver</span><i></i><span>Hooded charging pad</span><i></i><span>Mite Buster Pro</span><i></i><span>24-hour dispatch</span><i></i>
   </div>
 </div>
 
-<!-- SHELF: NEW IN --------------------------------------------------------->
-<section class="shelf" id="new-in" data-shelf="new-in">
+<!-- COLLECTION (tiles are rendered from the catalog by app.js) ------------->
+<section class="coll" id="collection">
   <div class="wrap">
-    <h2 class="shelf__h">New In</h2>
-    <div class="car"><div class="car__track" tabindex="0" aria-label="New In products"></div></div>
-    <div class="car__ui"><button class="car__btn" data-dir="-1" aria-label="Previous"><svg class="ic ic--s"><use href="#i-chev-l"/></svg></button><span class="car__count">1 / 1</span><button class="car__btn" data-dir="1" aria-label="Next"><svg class="ic ic--s"><use href="#i-chev-r"/></svg></button><div class="car__bar"><i></i></div></div>
+    <h2 class="coll__h reveal">Four objects, nothing extra.</h2>
+    <div class="coll__grid" data-shelf="collection"></div>
   </div>
 </section>
 
-<!-- STORY ----------------------------------------------------------------->
-<section class="story" id="story">
-  <p class="eyebrow reveal">The Orbit story</p>
-  <h2 class="story__h reveal">Beyond gadgets.</h2>
-  <div class="tri">
-    <figure class="tri__s tri__l" data-speed="-0.06" style="--t1:#2a2723;--t2:#0d0c0b"><img src="assets/cable.webp" alt="180° rotating braided cable" loading="lazy"></figure>
-    <figure class="tri__c" style="--t1:#f4ede2;--t2:#dcd2c1"><img src="assets/robot.webp" alt="Orbit Mite Buster Pro" loading="lazy"></figure>
-    <figure class="tri__s tri__r" data-speed="-0.06" style="--t1:#f1e6d4;--t2:#d6c19a"><img src="assets/case-orange.webp" alt="Halo Display Case in orange" loading="lazy"></figure>
+<!-- SHOWCASE (products slide in from left / right) ------------------------->
+<section class="sc sc--clock" id="clock">
+  <div class="sc__glow" aria-hidden="true"></div>
+  <div class="wrap txt">
+    <h2 class="sc__h"><span class="nw">Nine thirty-seven</span> never looked so good.</h2>
+    <div>
+      <p class="sc__p">Six glass domes. Amber digits for the time, and the last one for today’s weather. Put it on a shelf and let it be the light in the room.</p>
+      <div class="sc__buy"><a class="btn btn--accent" href="#" data-open="nixie-weather-clock">Shop the clock</a><span class="sc__price" data-price="nixie-weather-clock"></span></div>
+    </div>
   </div>
-  <p class="story__p reveal">We make the small things you touch fifty times a day feel a little more clever — a case that tells the time without waking the phone, a cable that bends where you do, a bed cleaner that does the boring work while you sleep.</p>
-  <a class="link-arrow reveal" href="#cases">Explore the range →</a>
+  <div class="sc__clock sl sl--r"><div class="pic pic--clock"><img src="assets/clock.webp" srcset="assets/clock-sm.webp 1000w, assets/clock.webp 1878w" sizes="(max-width:760px) 112vw, 94vw" alt="Nixie Weather Clock showing 09:37 in amber digits beside a small weather display" width="1878" height="676" decoding="async"></div></div>
+</section>
+
+<section class="sc sc--pair" id="dock">
+  <div class="pair__pin">
+    <h2 class="sc__h">One dock, two finishes.</h2>
+    <div class="pair__stage">
+      <div class="sl sl--l"><div class="pic pic--dock-black"><img src="assets/dock-black.webp" srcset="assets/dock-black-sm.webp 640w, assets/dock-black.webp 1190w" sizes="(max-width:760px) 58vw, 42vw" alt="Magnetic dock in matte black" width="1190" height="1109" decoding="async"></div></div>
+      <div class="sl sl--r"><div class="pic pic--dock-silver"><img src="assets/dock-silver.webp" srcset="assets/dock-silver-sm.webp 640w, assets/dock-silver.webp 1183w" sizes="(max-width:760px) 58vw, 42vw" alt="Magnetic dock in brushed silver" width="1183" height="1147" decoding="async"></div></div>
+    </div>
+    <div class="pair__row">
+      <span class="sc__price" data-price="magnetic-dock"></span>
+      <a class="btn btn--dark" href="#" data-open="magnetic-dock" data-sel="Matte Black">Matte Black</a>
+      <a class="btn btn--line" href="#" data-open="magnetic-dock" data-sel="Silver">Silver</a>
+    </div>
+  </div>
+</section>
+
+<section class="sc sc--charger" id="charger">
+  <div class="charger__g">
+    <div class="sl sl--l">
+      <h2 class="sc__h">A quiet place to set your phone down.</h2>
+      <p class="sc__p">A magnetic pad held inside a sculpted graphite hood. Low on the desk, and out of the way.</p>
+      <div class="sc__buy"><a class="btn btn--dark" href="#" data-open="hooded-charging-pad">Shop the pad</a><span class="sc__price" data-price="hooded-charging-pad"></span></div>
+    </div>
+    <div class="charger__img sl sl--r"><div class="pic pic--charger"><img src="assets/charger.webp" srcset="assets/charger-sm.webp 640w, assets/charger.webp 1285w" sizes="(max-width:900px) 100vw, 60vw" alt="Graphite magnetic charging pad with a curved hood" width="1285" height="896" decoding="async"></div></div>
+  </div>
 </section>
 
 <!-- ROBOT SPOTLIGHT (scroll-pinned) -------------------------------------->
@@ -137,7 +156,6 @@
     <div class="spot__bg" aria-hidden="true"></div>
     <div class="spot__grid wrap">
       <div class="spot__copy">
-        <p class="eyebrow eyebrow--dark">Orbit Mite Buster Pro</p>
         <h2 class="spot__h">The bed cleaner <br>that thinks.</h2>
         <ol class="spot__steps" id="spotSteps">
           <li class="is-on"><b>01</b><div><h3>3+2 smart sensors</h3><p>720° all-round recognition reads fabric, edges and obstacles.</p></div></li>
@@ -163,44 +181,38 @@
   </div>
 </section>
 
-<!-- SHELF: BEST SELLERS --------------------------------------------------->
-<section class="shelf" id="best-sellers" data-shelf="best-sellers">
+<!-- CLOSE-UPS ------------------------------------------------------------->
+<section class="close" id="details">
   <div class="wrap">
-    <h2 class="shelf__h">Best Sellers</h2>
-    <div class="car"><div class="car__track" tabindex="0" aria-label="Best Sellers"></div></div>
-    <div class="car__ui"><button class="car__btn" data-dir="-1" aria-label="Previous"><svg class="ic ic--s"><use href="#i-chev-l"/></svg></button><span class="car__count">1 / 1</span><button class="car__btn" data-dir="1" aria-label="Next"><svg class="ic ic--s"><use href="#i-chev-r"/></svg></button><div class="car__bar"><i></i></div></div>
+    <h2 class="sc__h reveal">Look closer.</h2>
+    <div class="close__g">
+    <figure class="mac mac--dark"><div class="mac__i"><img src="assets/m-clock.webp" alt="" width="800" height="1000" loading="lazy" decoding="async"></div><figcaption><b>Amber digits</b>A honeycomb glow behind every number.</figcaption></figure>
+    <figure class="mac "><div class="mac__i"><img src="assets/m-dock.webp" alt="" width="800" height="1000" loading="lazy" decoding="async"></div><figcaption><b>Base light</b>One thin green line above the feet.</figcaption></figure>
+    <figure class="mac "><div class="mac__i"><img src="assets/m-robot.webp" alt="" width="800" height="1000" loading="lazy" decoding="async"></div><figcaption><b>Clear dust cup</b>See when it needs a rinse.</figcaption></figure>
+    <figure class="mac "><div class="mac__i"><img src="assets/m-charger.webp" alt="" width="800" height="1000" loading="lazy" decoding="async"></div><figcaption><b>Front ports</b>Two openings, cut into the edge.</figcaption></figure>
+    </div>
   </div>
 </section>
 
-<!-- SHELF: CASES ---------------------------------------------------------->
-<section class="shelf shelf--tight" id="cases" data-shelf="cases">
-  <div class="wrap">
-    <h2 class="shelf__h">The Halo Display Case Collection</h2>
-    <div class="car"><div class="car__track" tabindex="0" aria-label="Halo Display Cases"></div></div>
-    <div class="car__ui"><button class="car__btn" data-dir="-1" aria-label="Previous"><svg class="ic ic--s"><use href="#i-chev-l"/></svg></button><span class="car__count">1 / 1</span><button class="car__btn" data-dir="1" aria-label="Next"><svg class="ic ic--s"><use href="#i-chev-r"/></svg></button><div class="car__bar"><i></i></div></div>
+<!-- LINE-UP --------------------------------------------------------------->
+<section class="sc line-up" id="story">
+  <div class="wrap line-up__t">
+    <h2 class="sc__h">Made to be left out.</h2>
+    <p class="sc__p">Most gadgets go back in the drawer. We choose the ones that earn a place on the table.</p>
+    <a class="btn btn--dark" href="#collection">Shop the collection</a>
   </div>
-</section>
-
-<!-- FIT ------------------------------------------------------------------->
-<section class="fit" id="fit">
-  <div class="wrap fit__grid">
-    <div class="fit__copy">
-      <p class="eyebrow">Made to fit</p>
-      <h2 class="fit__h">Suit for the <br>phones you carry.</h2>
-      <p>Precision cut-outs for the latest Pro and Pro Max models, with a raised camera bezel and a magnetic ring that lines up with MagSafe chargers and mounts.</p>
-      <ul class="chips"><li>iPhone 16 Pro</li><li>iPhone 16 Pro Max</li><li>iPhone 17 Pro</li><li>iPhone 17 Pro Max</li></ul>
-    </div>
-    <div class="fit__imgs">
-      <figure class="fit__a"><img src="assets/fit-16pro.webp" alt="Cases on iPhone 16 Pro" loading="lazy"><figcaption>iPhone 16 Pro / Pro Max</figcaption></figure>
-      <figure class="fit__b"><img src="assets/fit-17pro.webp" alt="Cases on iPhone 17 Pro" loading="lazy"><figcaption>iPhone 17 Pro / Pro Max</figcaption></figure>
-    </div>
+  <div class="line-up__row">
+    <div class="lu lu--1 sl sl--l"><div class="pic pic--dock-black"><img src="assets/dock-black.webp" srcset="assets/dock-black-sm.webp 640w, assets/dock-black.webp 1190w" sizes="22vw" alt="" width="1190" height="1109" decoding="async"></div></div>
+    <div class="lu lu--2 sl sl--l"><div class="pic pic--charger"><img src="assets/charger.webp" srcset="assets/charger-sm.webp 640w, assets/charger.webp 1285w" sizes="(max-width:760px) 48vw, 23vw" alt="" width="1285" height="896" decoding="async"></div></div>
+    <div class="lu lu--3 sl sl--r"><div class="pic pic--clock"><img src="assets/clock.webp" srcset="assets/clock-sm.webp 1000w, assets/clock.webp 1878w" sizes="(max-width:760px) 100vw, 40vw" alt="" width="1878" height="676" decoding="async"></div></div>
+    <div class="lu lu--4 sl sl--r"><div class="pic pic--robot"><img src="assets/robot.webp" srcset="assets/robot-sm.webp 640w, assets/robot.webp 1104w" sizes="(max-width:760px) 44vw, 20vw" alt="" width="1104" height="1035" decoding="async"></div></div>
   </div>
 </section>
 
 <!-- CONCIERGE & CARE ------------------------------------------------------>
 <section class="care" id="care">
   <div class="wrap">
-    <h2 class="care__h">Concierge &amp; Care</h2>
+    <h2 class="care__h">Concierge and care</h2>
     <div class="care__grid">
       <div class="care__c"><span class="care__ic"><svg class="ic"><use href="#i-swap"/></svg></span><h3>7-day exchange</h3><p>Easy exchange with pickup</p></div>
       <div class="care__c"><span class="care__ic"><svg class="ic"><use href="#i-truck"/></svg></span><h3>24-hr dispatch</h3><p>Orders ship within 24 hours</p></div>
@@ -231,7 +243,7 @@
     </div>
     <hr>
     <div class="foot__bar">
-      <span>© ORBIT 2026</span>
+      <span>© ORBIT 2027</span>
       <span class="foot__credit">Crafted by <a href="https://www.instagram.com/buildwithakashhans/" target="_blank" rel="noopener">Vainqueur Agency</a></span>
       <span class="foot__legal"><a href="#">Terms of Service</a><a href="#">Privacy Policy</a></span>
     </div>
@@ -256,7 +268,7 @@
 <!-- SEARCH OVERLAY -------------------------------------------------------->
 <div class="search" id="search" hidden>
   <div class="search__in">
-    <div class="search__row"><svg class="ic"><use href="#i-search"/></svg><input id="searchInput" type="search" placeholder="Search cases, cables, robot…" aria-label="Search products" autocomplete="off"><button class="x" id="searchClose" aria-label="Close search"><svg class="ic"><use href="#i-close"/></svg></button></div>
+    <div class="search__row"><svg class="ic"><use href="#i-search"/></svg><input id="searchInput" type="search" placeholder="Search clock, dock, robot…" aria-label="Search products" autocomplete="off"><button class="x" id="searchClose" aria-label="Close search"><svg class="ic"><use href="#i-close"/></svg></button></div>
     <div class="search__res" id="searchRes"></div>
   </div>
 </div>

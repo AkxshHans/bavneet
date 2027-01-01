@@ -8,7 +8,7 @@ css/styles.css      design tokens (:root) + all styles + responsive rules
 js/config.js        ← the only file you must edit (brand, Shopify, currency)
 js/products.js      demo catalog (used until Shopify is connected)
 js/shopify.js       data layer: demo catalog/cart  OR  Shopify Storefront API
-js/app.js           UI: nav, hero, carousels, robot scroll story, quick view, cart, search
+js/app.js           UI: nav, collection grid, robot scroll story, quick view, cart, search
 assets/             transparent product cut-outs (.webp) + fonts
 ```
 
@@ -29,13 +29,12 @@ Open with any static server (ES/fetch + localStorage behave best over http):
                   storefrontToken: 'xxxxxxxx', apiVersion: '2025-01', country: 'US',
                   preferLocalImages: true }
 
-5. In Shopify, create **collections with these handles** (or change them under `shelves` in config.js):
-   `new-in`, `best-sellers`, `halo-display-cases`.
-6. Create products using these **handles** so the transparent cut-outs and copy line up:
-   `orbit-mite-buster`, `orbit-spin-cable`, `orbit-maggrip-kit`, `orbit-fill-light`,
-   `halo-display-case-plum|orange|pink|black|blue`.
-   • Case options: **Model** (iPhone 16 Pro, 16 Pro Max, 17 Pro, 17 Pro Max).
-   • Set *Compare-at price* for the strike-through price. Tag `new` or `bestseller` for badges.
+5. In Shopify, create a **collection with the handle** `collection` (or change it under `shelves` in config.js).
+   Its products fill the grid on the home page, in order. Extra products are added to the grid automatically.
+6. Create products using these **handles** so the cut-outs and copy line up:
+   `nixie-weather-clock`, `magnetic-dock`, `hooded-charging-pad`, `orbit-mite-buster`.
+   • Dock option: **Finish** (Matte Black, Silver). `optionImages` in products.js maps each finish to its picture.
+   • Set *Compare-at price* for the strike-through price.
 7. Checkout: the cart uses Shopify's **Cart API**; the **Checkout** button goes to the cart's `checkoutUrl`
    (your Shopify-hosted checkout). Allow your site's domain in *Online Store → Preferences* if needed.
 
@@ -57,6 +56,9 @@ The footer form fires a DOM event; wire it to Shopify Email / Klaviyo / Mailchim
 * **Brand name / contact / socials** → `js/config.js`, wordmark in `index.html` (`.nav__word`, SVG `#i-orbit`).
 * **Colours, spacing, fonts** → CSS variables at the top of `css/styles.css`.
 * **Hero giant word** → the five `<span>` letters inside `.hero__word`.
+* **Left/right slide-ins** → give a section `class="sc"` and put `class="sl sl--l"` (from left) or `sl sl--r` (from right) on anything inside it. This is CSS scroll-driven animation; app.js covers browsers without it.
+* **Keep it smooth** → no CSS `filter`, `backdrop-filter` or `blur` on moving elements. Product shadows are the pre-rendered `*-shadow.webp` files.
+* **Fonts** → Jost (headings) and Hanken Grotesk (text), self-hosted in `assets/fonts`.
 * **Robot scroll story** → the six `<li>` steps in `#spotSteps` and the `STAT` array in `js/app.js`.
 * **Product photos** → drop transparent `.webp/.png` files in `assets/` and point to them in `js/products.js`.
   Use ≥1200 px on the long edge for sharp results (the supplied sources were ~340–800 px).

@@ -30,6 +30,13 @@
     });
   }
 
+  // Picture for a variant: uses product.optionImages (option value → image index) when present.
+  function variantImage(p, options) {
+    var i = 0, m = p.optionImages;
+    if (m && options) Object.keys(options).forEach(function (k) { if (m[options[k]] != null) i = m[options[k]]; });
+    return p.images[i];
+  }
+
   /* ------------------------------- DEMO --------------------------------- */
   var demo = {
     init: function () {
@@ -49,7 +56,7 @@
         lines.push({
           id: l.variantId, variantId: l.variantId, handle: hit.product.handle,
           title: hit.product.title, variantTitle: hit.product.variants.length > 1 ? hit.variant.title : '',
-          price: price, qty: l.qty, image: hit.product.images[0]
+          price: price, qty: l.qty, image: variantImage(hit.product, hit.variant.options)
         });
         subtotal += price * l.qty; count += l.qty;
       });
@@ -119,6 +126,8 @@
       accent: (local && local.accent) || '#ff6a1a',
       tint: (local && local.tint) || TINTS[0],
       images: images,
+      pic: (local && local.pic) || '', dark: !!(local && local.dark),
+      optionImages: (S.preferLocalImages && local && local.optionImages) || null,
       options: n.options.filter(function (o) { return !(o.values.length === 1 && o.values[0] === 'Default Title'); }),
       variants: n.variants.nodes.map(function (v) {
         var o = {}; v.selectedOptions.forEach(function (s) { o[s.name] = s.value; });
@@ -143,7 +152,7 @@
     if (!c) return { id: null, checkoutUrl: '', lines: [], subtotal: 0, count: 0 };
     var lines = c.lines.nodes.map(function (l) {
       var m = l.merchandise, local = byHandle[m.product.handle];
-      var img = (S.preferLocalImages && local) ? local.images[0] : ((m.image && m.image.url) || (m.product.featuredImage && m.product.featuredImage.url) || '');
+      var img = (S.preferLocalImages && local) ? variantImage(local, (byVariant[m.id] || { variant: {} }).variant.options) : ((m.image && m.image.url) || (m.product.featuredImage && m.product.featuredImage.url) || '');
       return {
         id: l.id, variantId: m.id, handle: m.product.handle, title: m.product.title,
         variantTitle: m.title === 'Default Title' ? '' : m.title,

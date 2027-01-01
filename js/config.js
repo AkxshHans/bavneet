@@ -31,12 +31,10 @@ window.ORBIT_CONFIG = {
     preferLocalImages: true                  // keep the transparent cut-outs even when Shopify has photos
   },
 
-  /* Which Shopify collection feeds which shelf on the home page.
+  /* Which Shopify collection feeds which grid on the home page.
      In demo mode these handles map to the lists in products.js. */
   shelves: {
-    'new-in': 'new-in',
-    'best-sellers': 'best-sellers',
-    'cases': 'halo-display-cases'
+    'collection': 'collection'
   },
 
   currency: {

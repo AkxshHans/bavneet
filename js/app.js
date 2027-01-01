@@ -72,36 +72,44 @@
   mega.addEventListener('click', function (e) { if (e.target.closest('a')) closeMega(); });
   document.addEventListener('click', function (e) { if (!mega.hidden && !e.target.closest('#nav')) closeMega(); });
 
-  /* --------------------------- SCROLL ENGINE --------------------------- */
-  var heroWord = $('.hero__word'), phones = $$('.hp'), tris = $$('.tri__s'), spot = $('#robot');
-  var ticking = false, mx = 0;
+  /* --------------------------- SCROLL ENGINE ---------------------------
+     Products slide with CSS scroll-driven animation (styles.css). JS only keeps
+     the nav colour and the robot steps in sync, from positions measured once
+     per layout, so scrolling never triggers a layout read. */
+  var darks = $$('.sc--clock, .spot'), spot = $('#robot'), ticking = false;
+  var box = { vh: 0, hero: 0, darks: [], spotTop: 0, spotH: 0, slides: [] };
+  var nativeScroll = window.CSS && CSS.supports && CSS.supports('animation-timeline: view()') && CSS.supports('animation-range: entry 0% entry 100%');
+  var fallback = !nativeScroll && !reduce;
 
-  function onScroll() {
-    var y = window.scrollY, vh = window.innerHeight;
-    nav.classList.toggle('is-solid', y > hero.offsetHeight - 120);
-
-    if (y < hero.offsetHeight + 50 && !reduce) {
-      heroWord.style.transform = 'translate3d(0,' + (y * 0.22).toFixed(1) + 'px,0)';
-      phones.forEach(function (p) { p.style.setProperty('--sy', (-y * 0.09 * parseFloat(p.dataset.depth)).toFixed(1) + 'px'); });
-    }
-    if (!reduce) tris.forEach(function (f) {
-      var r = f.getBoundingClientRect();
-      var off = (r.top + r.height / 2 - vh / 2);
-      f.style.setProperty('--ty', (off * 0.1).toFixed(1) + 'px');
+  function measure() {
+    var y = window.scrollY;
+    function top(el) { return el.getBoundingClientRect().top + y; }
+    box.vh = window.innerHeight; box.hero = hero.offsetHeight;
+    box.darks = darks.map(function (d) { var t = top(d); return [t, t + d.offsetHeight]; });
+    box.spotTop = top(spot); box.spotH = spot.offsetHeight;
+    if (fallback) box.slides = $$('.sc').map(function (s) {
+      return { top: top(s), h: s.offsetHeight, pin: s.classList.contains('sc--pair'), p: -1,
+        els: $$('.sl', s).map(function (el) { return { el: el, dir: el.classList.contains('sl--l') ? -1 : 1 }; }) };
     });
-    updateSpot();
+  }
+  function onScroll() {
+    var y = window.scrollY;
+    nav.classList.toggle('is-solid', y > box.hero - 60);
+    nav.classList.toggle('is-dark', box.darks.some(function (d) { return d[0] < y + 40 && d[1] > y + 40; }));
+    updateSpot(y);
+    box.slides.forEach(function (s) {
+      var t = (y + box.vh * (s.pin ? .55 : .9) - s.top) / (s.pin ? box.vh * .55 + (s.h - box.vh) * .7 : box.vh * .8);
+      t = Math.max(0, Math.min(1, t)); if (t === s.p) return; s.p = t;
+      var x = Math.pow(1 - t, 1.8) * 85;
+      s.els.forEach(function (o) { o.el.style.transform = 'translate3d(' + (o.dir * x).toFixed(2) + 'vw,0,0)'; });
+    });
     ticking = false;
   }
   window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
-  window.addEventListener('resize', function () { onScroll(); $$('.car').forEach(function (c) { c._update && c._update(); }); });
-
-  // mouse parallax on hero (fine pointers only)
-  if (window.matchMedia('(hover:hover) and (pointer:fine)').matches && !reduce) {
-    hero.addEventListener('pointermove', function (e) {
-      var r = hero.getBoundingClientRect(), nx = (e.clientX - r.left) / r.width - .5;
-      phones.forEach(function (p) { p.style.setProperty('--mx', (nx * -22 * parseFloat(p.dataset.depth)).toFixed(1) + 'px'); });
-    });
-  }
+  function relayout() { measure(); onScroll(); }
+  window.addEventListener('resize', relayout);
+  window.addEventListener('load', relayout);
+  if ('ResizeObserver' in window) new ResizeObserver(relayout).observe($('#main'));
 
   /* --------------------------- SPOTLIGHT ------------------------------- */
   var STAT = [['720°', 'all-round recognition'], ['0 falls', 'from the bed edge'], ['253.7 nm', 'UV-C sanitising lamp'], ['Palm-size', 'handheld scan mode'], ['4 beds', 'per full charge'], ['Rinse', 'washable dust cup']];
@@ -113,9 +121,8 @@
     var st = $('.spot__stat'); st.classList.add('swap');
     setTimeout(function () { statB.textContent = STAT[i][0]; statS.textContent = STAT[i][1]; st.classList.remove('swap'); }, reduce ? 0 : 220);
   }
-  function updateSpot() {
-    var r = spot.getBoundingClientRect(), span = r.height - window.innerHeight;
-    var p = Math.min(.9999, Math.max(0, -r.top / span));
+  function updateSpot(y) {
+    var p = Math.min(.9999, Math.max(0, (y - box.spotTop) / (box.spotH - box.vh)));
     setStep(Math.min(5, Math.floor(p * 6)));
   }
   stepEls.forEach(function (li, i) {
@@ -131,64 +138,28 @@
   }, { threshold: .15, rootMargin: '0px 0px -6% 0px' }) : null;
   $$('.reveal').forEach(function (el) { io ? io.observe(el) : el.classList.add('in'); });
 
-  /* ------------------------- SHELVES / CAROUSEL ------------------------- */
-  function cardHTML(p) {
+  /* ---------------------------- COLLECTION ------------------------------ */
+  function priceHTML(p) { return fmt(p.price) + (p.compareAt ? '<s>' + fmt(p.compareAt) + '</s>' : ''); }
+  function tileHTML(p) {
     var multi = p.images.length > 1;
-    var price = fmt(p.price) + (p.compareAt ? '<s>' + fmt(p.compareAt) + '</s>' : '');
-    return '<article class="card' + (multi ? ' card--multi' : '') + '" style="--ta:' + p.tint[0] + ';--tb:' + p.tint[1] + '">' +
-      '<div class="card__media"><a class="card__img" href="#" data-open="' + esc(p.handle) + '" aria-label="' + esc(p.title) + '">' +
-      (p.badge ? '<span class="badge">' + esc(p.badge) + '</span>' : '') +
-      '<img src="' + esc(p.images[0]) + '" alt="' + esc(p.title) + '" loading="lazy" draggable="false">' +
-      (multi ? '<img class="alt" src="' + esc(p.images[1]) + '" alt="" loading="lazy" draggable="false">' : '') +
-      '</a><button class="card__add" data-add="' + esc(p.handle) + '" aria-label="Quick add ' + esc(p.title) + '"><svg class="ic"><use href="#i-plus"/></svg></button></div>' +
-      '<h3 class="card__t" title="' + esc(p.title) + '">' + esc(p.title) + '</h3><p class="card__p" data-p="' + esc(p.handle) + '">' + price + '</p></article>';
+    return '<article class="tile' + (multi ? ' tile--multi' : '') + (p.dark ? ' tile--dark' : '') + '" style="--ta:' + p.tint[0] + ';--tb:' + p.tint[1] + '">' +
+      '<a class="tile__a" href="#" data-open="' + esc(p.handle) + '" aria-label="View ' + esc(p.title) + '"><div class="pic' + (p.pic ? ' pic--' + esc(p.pic) : '') + '">' +
+      '<img src="' + esc(p.images[0]) + '" alt="' + esc(p.title) + '" decoding="async" draggable="false">' +
+      (multi ? '<img class="alt" src="' + esc(p.images[1]) + '" alt="" decoding="async" draggable="false">' : '') + '</div></a>' +
+      '<div class="tile__b"><div><h3 class="tile__t">' + esc(p.title) + '</h3><p class="tile__p" data-p="' + esc(p.handle) + '">' + priceHTML(p) + '</p></div>' +
+      '<button class="tile__add" data-add="' + esc(p.handle) + '" aria-label="Quick add ' + esc(p.title) + '"><svg class="ic"><use href="#i-plus"/></svg></button></div></article>';
   }
-
-  function setupCarousel(section) {
-    var car = $('.car', section), track = $('.car__track', section), count = $('.car__count', section),
-      bar = $('i', $('.car__bar', section)), prev = $('[data-dir="-1"]', section), next = $('[data-dir="1"]', section);
-    function update() {
-      var cw = track.clientWidth, sw = track.scrollWidth, max = sw - cw, sl = track.scrollLeft;
-      var pages = max <= 2 ? 1 : Math.ceil(sw / cw);
-      var page = max <= 2 ? 1 : (sl >= max - 2 ? pages : Math.floor(sl / cw) + 1);
-      count.textContent = page + ' / ' + pages;
-      var w = Math.max(12, Math.min(100, cw / sw * 100));
-      bar.style.width = w + '%';
-      bar.style.left = (max <= 2 ? 0 : (sl / max) * (100 - w)) + '%';
-      prev.disabled = sl <= 2; next.disabled = max <= 2 || sl >= max - 2;
-    }
-    car._update = update;
-    track.addEventListener('scroll', function () { requestAnimationFrame(update); }, { passive: true });
-    [prev, next].forEach(function (b) { b.addEventListener('click', function () { track.scrollBy({ left: +b.dataset.dir * track.clientWidth * .92, behavior: reduce ? 'auto' : 'smooth' }); }); });
-    track.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight') next.click(); if (e.key === 'ArrowLeft') prev.click(); });
-
-    // mouse drag
-    var down = false, moved = false, sx = 0, sl0 = 0;
-    track.addEventListener('pointerdown', function (e) { if (e.pointerType !== 'mouse' || e.target.closest('.card__add')) return; down = true; moved = false; sx = e.clientX; sl0 = track.scrollLeft; });
-    window.addEventListener('pointermove', function (e) {
-      if (!down) return; var dx = e.clientX - sx;
-      if (Math.abs(dx) > 5) { moved = true; track.style.scrollSnapType = 'none'; }
-      if (moved) track.scrollLeft = sl0 - dx;
-    });
-    window.addEventListener('pointerup', function () { if (!down) return; down = false; track.style.scrollSnapType = ''; });
-    track.addEventListener('click', function (e) { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
-    setTimeout(update, 50); window.addEventListener('load', update);
-  }
-
   function renderShelves() {
-    $$('[data-shelf]').forEach(function (section) {
-      var handle = CFG.shelves[section.dataset.shelf];
-      var handles = catalog.collections[handle] || [];
-      var list = handles.map(byHandle).filter(Boolean);
+    $$('[data-shelf]').forEach(function (grid) {
+      var list = (catalog.collections[CFG.shelves[grid.dataset.shelf]] || []).map(byHandle).filter(Boolean);
       if (!list.length) list = catalog.products.slice(0, 8);
-      $('.car__track', section).innerHTML = list.map(cardHTML).join('');
-      setupCarousel(section);
+      grid.innerHTML = list.map(tileHTML).join('');
     });
     $$('[data-price]').forEach(function (el) { var p = byHandle(el.dataset.price); if (p) el.textContent = fmt(p.price); });
   }
   function refreshPrices() {
     catalog.products.forEach(function (p) {
-      $$('[data-p="' + p.handle + '"]').forEach(function (el) { el.innerHTML = fmt(p.price) + (p.compareAt ? '<s>' + fmt(p.compareAt) + '</s>' : ''); });
+      $$('[data-p="' + p.handle + '"]').forEach(function (el) { el.innerHTML = priceHTML(p); });
     });
     $$('[data-price]').forEach(function (el) { var p = byHandle(el.dataset.price); if (p) el.textContent = fmt(p.price); });
     renderCart();
@@ -200,14 +171,16 @@
   function variantFor(p, sel) {
     return p.variants.filter(function (v) { return p.options.every(function (o) { return v.options[o.name] === sel[o.name]; }); })[0] || p.variants[0];
   }
-  function openQV(handle) {
+  function syncImg() { var m = qvState.p.optionImages; if (m) Object.keys(qvState.sel).forEach(function (k) { if (m[qvState.sel[k]] != null) qvState.img = m[qvState.sel[k]]; }); }
+  function openQV(handle, want) {
     var p = byHandle(handle); if (!p) return;
     closeMega();
     qvState = { p: p, sel: {}, qty: 1, img: 0 };
     p.options.forEach(function (o) { qvState.sel[o.name] = o.values[0]; });
     var firstAvail = p.variants.filter(function (v) { return v.available; })[0];
     if (firstAvail) p.options.forEach(function (o) { qvState.sel[o.name] = firstAvail.options[o.name]; });
-    paintQV();
+    if (want) p.options.forEach(function (o) { if (o.values.indexOf(want) > -1) qvState.sel[o.name] = want; });
+    syncImg(); paintQV();
     openLayer(qv, '.qv__add');
   }
   function paintQV() {
@@ -230,7 +203,7 @@
   }
   qv.addEventListener('click', function (e) {
     var t = e.target.closest('button'); if (!t) return;
-    if (t.dataset.opt) { qvState.sel[t.dataset.opt] = t.dataset.val; paintQV(); }
+    if (t.dataset.opt) { qvState.sel[t.dataset.opt] = t.dataset.val; syncImg(); paintQV(); }
     else if (t.dataset.q) { qvState.qty = Math.max(1, Math.min(10, qvState.qty + (+t.dataset.q))); paintQV(); }
     else if (t.dataset.img) { qvState.img = +t.dataset.img; paintQV(); }
   });
@@ -242,7 +215,7 @@
   /* delegated card clicks */
   document.addEventListener('click', function (e) {
     var o = e.target.closest('[data-open]');
-    if (o) { e.preventDefault(); closeSearch(); openQV(o.dataset.open); return; }
+    if (o) { e.preventDefault(); closeSearch(); openQV(o.dataset.open, o.dataset.sel); return; }
     var a = e.target.closest('[data-add]');
     if (a) {
       var p = byHandle(a.dataset.add); if (!p) return;
@@ -313,6 +286,7 @@
   function closeCur() { curMenu.hidden = true; curBtn.setAttribute('aria-expanded', 'false'); }
   function paintCur() {
     $('#curCode').textContent = currency;
+    $('.cur__dot').textContent = { USD: '$', INR: '₹', EUR: '€', GBP: '£' }[currency] || '';
     curMenu.innerHTML = Object.keys(CFG.currency.rates).map(function (c) { return '<li><button role="option" aria-selected="' + (c === currency) + '" data-cur="' + c + '"><span>' + c + '</span></button></li>'; }).join('');
   }
   curBtn.addEventListener('click', function () { var o = curMenu.hidden; curMenu.hidden = !o; curBtn.setAttribute('aria-expanded', String(o)); });
@@ -351,7 +325,7 @@
     if (STORE.mode === 'shopify' && !CFG.currency.forceShow) $('#cur').hidden = true;
     paintCur(); renderShelves();
     STORE.cart.get().then(setCart).catch(function () {});
-    onScroll();
+    relayout();
   }
   STORE.init().then(boot);
   window.ORBIT.ui = { openCart: openCart, openQuickView: openQV, toast: toast };
