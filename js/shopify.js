@@ -126,6 +126,7 @@
       accent: (local && local.accent) || '#ff6a1a',
       tint: (local && local.tint) || TINTS[0],
       images: images,
+      photos: (S.preferLocalImages && local && local.photos) || images.slice(1).map(function (u) { return { src: u, alt: n.title, r: 1, t: '' }; }),
       pic: (local && local.pic) || '', dark: !!(local && local.dark),
       optionImages: (S.preferLocalImages && local && local.optionImages) || null,
       options: n.options.filter(function (o) { return !(o.values.length === 1 && o.values[0] === 'Default Title'); }),

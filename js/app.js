@@ -140,20 +140,68 @@
 
   /* ---------------------------- COLLECTION ------------------------------ */
   function priceHTML(p) { return fmt(p.price) + (p.compareAt ? '<s>' + fmt(p.compareAt) + '</s>' : ''); }
+  var TILE_PHOTOS = 6;   // how many photos a tile plays through
   function tileHTML(p) {
-    var multi = p.images.length > 1;
-    return '<article class="tile' + (multi ? ' tile--multi' : '') + (p.dark ? ' tile--dark' : '') + '" style="--ta:' + p.tint[0] + ';--tb:' + p.tint[1] + '">' +
+    var multi = p.images.length > 1, n = 1 + (multi ? 1 : 0) + Math.min(TILE_PHOTOS, (p.photos || []).length), bars = '';
+    for (var i = 0; i < n; i++) bars += '<i' + (i ? '' : ' class="on"') + '></i>';
+    return '<article class="tile' + (p.dark ? ' tile--dark' : '') + '" data-tile="' + esc(p.handle) + '" style="--ta:' + p.tint[0] + ';--tb:' + p.tint[1] + '">' +
       '<a class="tile__a" href="#" data-open="' + esc(p.handle) + '" aria-label="View ' + esc(p.title) + '"><div class="pic' + (p.pic ? ' pic--' + esc(p.pic) : '') + '">' +
       '<img src="' + esc(p.images[0]) + '" alt="' + esc(p.title) + '" decoding="async" draggable="false">' +
       (multi ? '<img class="alt" src="' + esc(p.images[1]) + '" alt="" decoding="async" draggable="false">' : '') + '</div></a>' +
+      '<div class="tile__ph" aria-hidden="true"></div>' + (n > 1 ? '<div class="tile__bars" aria-hidden="true">' + bars + '</div>' : '') +
       '<div class="tile__b"><div><h3 class="tile__t">' + esc(p.title) + '</h3><p class="tile__p" data-p="' + esc(p.handle) + '">' + priceHTML(p) + '</p></div>' +
       '<button class="tile__add" data-add="' + esc(p.handle) + '" aria-label="Quick add ' + esc(p.title) + '"><svg class="ic"><use href="#i-plus"/></svg></button></div></article>';
+  }
+
+  /* Tile slideshow: plays the product's photos one by one while the mouse is over
+     the tile (or it has keyboard focus). On touch screens it plays while the tile
+     is in the middle of the screen. Photos load shortly before they are needed. */
+  function setupTile(tile) {
+    var p = byHandle(tile.dataset.tile), photos = (p.photos || []).slice(0, TILE_PHOTOS), lead = p.images.length > 1 ? 2 : 1;
+    if (!photos.length && lead === 1) return;
+    var holder = $('.tile__ph', tile), bars = $$('.tile__bars i', tile), frames = [], at = 0, timer = null;
+    function load() {
+      if (frames.length) return;
+      var box = tile.clientWidth / tile.clientHeight;
+      frames = photos.map(function (ph) {
+        var d = document.createElement('div'), im = new Image();
+        var k = ph.r / box;   // near the tile's shape → fill it; otherwise show the whole photo with soft edges
+        d.className = 'ph' + (k > 1.16 ? ' ph--wide' : k < .9 ? ' ph--tall' : '');
+        if (ph.t) d.style.backgroundImage = 'url("' + ph.t + '")';
+        im.alt = ''; im.decoding = 'async'; im.draggable = false; im.src = ph.src; im.style.setProperty('--r', ph.r);
+        d.appendChild(im); holder.appendChild(d); return d;
+      });
+    }
+    function show(i) {
+      if (i >= lead && !$('img', frames[i - lead]).complete) return;   // still loading: wait for the next tick
+      frames.forEach(function (f, k) { f.classList.toggle('was', k === at - lead && i >= lead && k !== i - lead); f.classList.toggle('on', k === i - lead); });
+      tile.classList.toggle('is-alt', lead === 2 && i === 1);
+      tile.classList.toggle('is-photo', i >= lead);
+      bars.forEach(function (b, k) { b.className = k === i ? 'on' : ''; });
+      at = i;
+    }
+    function tick() { show((at + 1) % (lead + photos.length)); }
+    function play(first, every) { if (timer) return; load(); tile.classList.add('is-playing'); timer = setTimeout(function go() { tick(); timer = setTimeout(go, every); }, first); }
+    function stop() { clearTimeout(timer); timer = null; tile.classList.remove('is-playing'); show(0); }
+
+    if ('IntersectionObserver' in window) {
+      var near = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { load(); near.disconnect(); } }, { rootMargin: '400px 0px' });
+      near.observe(tile);
+    }
+    tile.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') play(260, 1250); });
+    tile.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') stop(); });
+    tile.addEventListener('focusin', function (e) { if (e.target.matches(':focus-visible')) play(260, 1600); });
+    tile.addEventListener('focusout', function () { if (!tile.matches(':hover')) stop(); });
+    if (window.matchMedia('(hover: none)').matches && !reduce && 'IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) { es[es.length - 1].isIntersecting ? play(900, 1700) : stop(); }, { rootMargin: '-30% 0px -30% 0px', threshold: .5 }).observe(tile);
+    }
   }
   function renderShelves() {
     $$('[data-shelf]').forEach(function (grid) {
       var list = (catalog.collections[CFG.shelves[grid.dataset.shelf]] || []).map(byHandle).filter(Boolean);
       if (!list.length) list = catalog.products.slice(0, 8);
       grid.innerHTML = list.map(tileHTML).join('');
+      $$('.tile', grid).forEach(setupTile);
     });
     $$('[data-price]').forEach(function (el) { var p = byHandle(el.dataset.price); if (p) el.textContent = fmt(p.price); });
   }
@@ -172,7 +220,8 @@
     return p.variants.filter(function (v) { return p.options.every(function (o) { return v.options[o.name] === sel[o.name]; }); })[0] || p.variants[0];
   }
   function syncImg() { var m = qvState.p.optionImages; if (m) Object.keys(qvState.sel).forEach(function (k) { if (m[qvState.sel[k]] != null) qvState.img = m[qvState.sel[k]]; }); }
-  function openQV(handle, want) {
+  function shots(p) { return p.images.map(function (u) { return { src: u, alt: p.title, cut: true }; }).concat(p.photos || []); }
+  function openQV(handle, want, photo) {
     var p = byHandle(handle); if (!p) return;
     closeMega();
     qvState = { p: p, sel: {}, qty: 1, img: 0 };
@@ -180,7 +229,9 @@
     var firstAvail = p.variants.filter(function (v) { return v.available; })[0];
     if (firstAvail) p.options.forEach(function (o) { qvState.sel[o.name] = firstAvail.options[o.name]; });
     if (want) p.options.forEach(function (o) { if (o.values.indexOf(want) > -1) qvState.sel[o.name] = want; });
-    syncImg(); paintQV();
+    syncImg();
+    if (photo) shots(p).forEach(function (s, i) { if (s.src.indexOf(photo) > -1) qvState.img = i; });
+    paintQV();
     openLayer(qv, '.qv__add');
   }
   function paintQV() {
@@ -192,8 +243,11 @@
     $('#qvQty').textContent = s.qty;
     var media = $('#qvMedia');
     media.style.setProperty('--ta', p.tint[0]); media.style.setProperty('--tb', p.tint[1]);
-    media.innerHTML = '<img src="' + esc(p.images[s.img]) + '" alt="' + esc(p.title) + '">' +
-      (p.images.length > 1 ? '<div class="qv__thumbs">' + p.images.map(function (im, i) { return '<button data-img="' + i + '" aria-label="Image ' + (i + 1) + '" aria-current="' + (i === s.img) + '"><img src="' + esc(im) + '" alt=""></button>'; }).join('') + '</div>' : '');
+    var all = shots(p), cur = all[s.img] || all[0], strip = $('.qv__thumbs', media), sx = strip ? strip.scrollLeft : 0;
+    media.innerHTML = '<img class="' + (cur.cut ? '' : 'qv__photo') + '" src="' + esc(cur.src) + '" alt="' + esc(cur.alt) + '">' +
+      (all.length > 1 ? '<div class="qv__thumbs">' + all.map(function (im, i) { return '<button' + (im.cut ? ' class="cut"' : '') + ' data-img="' + i + '" aria-label="' + esc(im.alt) + '" aria-current="' + (i === s.img) + '"><img src="' + esc(im.src) + '" alt=""></button>'; }).join('') + '</div>' : '');
+    strip = $('.qv__thumbs', media);
+    if (strip) { strip.scrollLeft = sx; var b = strip.children[s.img], l = b.offsetLeft; if (l < sx || l + b.offsetWidth > sx + strip.clientWidth) strip.scrollLeft = l - strip.clientWidth / 2 + b.offsetWidth / 2; }
     $('#qvOpts').innerHTML = p.options.filter(function (o) { return o.values.length > 1; }).map(function (o) {
       return '<div class="opt"><p class="opt__l">' + esc(o.name) + ': <span style="font-weight:500">' + esc(s.sel[o.name]) + '</span></p><div class="opt__v">' +
         o.values.map(function (val) { return '<button data-opt="' + esc(o.name) + '" data-val="' + esc(val) + '" aria-pressed="' + (s.sel[o.name] === val) + '">' + esc(val) + '</button>'; }).join('') + '</div></div>';
@@ -215,7 +269,7 @@
   /* delegated card clicks */
   document.addEventListener('click', function (e) {
     var o = e.target.closest('[data-open]');
-    if (o) { e.preventDefault(); closeSearch(); openQV(o.dataset.open, o.dataset.sel); return; }
+    if (o) { e.preventDefault(); closeSearch(); openQV(o.dataset.open, o.dataset.sel, o.dataset.photo); return; }
     var a = e.target.closest('[data-add]');
     if (a) {
       var p = byHandle(a.dataset.add); if (!p) return;

@@ -7,6 +7,7 @@ index.html          page markup (all sections)
 css/styles.css      design tokens (:root) + all styles + responsive rules
 js/config.js        ← the only file you must edit (brand, Shopify, currency)
 js/products.js      demo catalog (used until Shopify is connected)
+js/photos.js         product photography lists (hover slideshow, quick view)
 js/shopify.js       data layer: demo catalog/cart  OR  Shopify Storefront API
 js/app.js           UI: nav, collection grid, robot scroll story, quick view, cart, search
 assets/             transparent product cut-outs (.webp) + fonts
@@ -60,6 +61,8 @@ The footer form fires a DOM event; wire it to Shopify Email / Klaviyo / Mailchim
 * **Keep it smooth** → no CSS `filter`, `backdrop-filter` or `blur` on moving elements. Product shadows are the pre-rendered `*-shadow.webp` files.
 * **Fonts** → Jost (headings) and Hanken Grotesk (text), self-hosted in `assets/fonts`.
 * **Robot scroll story** → the six `<li>` steps in `#spotSteps` and the `STAT` array in `js/app.js`.
+* **Hover slideshow** → each product's `photos` list in `js/photos.js`, in order. `TILE_PHOTOS` in app.js sets how many play on a tile.
+* **Angle galleries** → the `.ang` sections in index.html.
 * **Product photos** → drop transparent `.webp/.png` files in `assets/` and point to them in `js/products.js`.
   Use ≥1200 px on the long edge for sharp results (the supplied sources were ~340–800 px).
 
